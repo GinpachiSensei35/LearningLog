@@ -1,0 +1,25 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block title %}Home | Learning Log{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Keep Track of Your Learning</h1>
+    <p class="lead">
+        Learning Log helps you record what you've learned about
+        the topics that matter to you.
+    </p>
+    {% if user.is_authenticated %}
+        <a class="button" href="{% url 'learning_logs:topics' %}">
+            View your topics
+        </a>
+    {% else %}
+        <a class="button" href="{% url 'users:register' %}">
+            Create an account
+        </a>
+        <a class="button button-secondary" href="{% url 'login' %}">
+            Log in
+        </a>
+    {% endif %}
+</section>
+{% endblock %}

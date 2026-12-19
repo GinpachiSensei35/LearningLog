@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Learning Log{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'learning_logs/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{% url 'learning_logs:index' %}">Learning Log</a>
+        <div class="nav-links">
+            <a href="{% url 'learning_logs:topics' %}">Topics</a>
+            {% if user.is_authenticated %}
+                <span class="welcome">Hello, {{ user.username }}</span>
+                <form class="inline-form" action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="nav-button" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+                <a href="{% url 'users:register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

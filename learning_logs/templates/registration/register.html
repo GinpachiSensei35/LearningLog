@@ -1,0 +1,21 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block title %}Register | Learning Log{% endblock %}
+
+{% block content %}
+<div class="form-panel">
+    <h1>Create an Account</h1>
+    <p class="muted">Create an account to start tracking your learning.</p>
+
+    <form class="content-form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Register</button>
+    </form>
+
+    <p class="form-footer">
+        Already have an account?
+        <a href="{% url 'login' %}">Log in here</a>.
+    </p>
+</div>
+{% endblock %}

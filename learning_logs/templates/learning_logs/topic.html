@@ -1,0 +1,36 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block title %}{{ topic.text }} | Learning Log{% endblock %}
+
+{% block content %}
+<p class="breadcrumb">
+    <a href="{% url 'learning_logs:topics' %}">Your topics</a>
+    / {{ topic.text }}
+</p>
+
+<div class="page-heading">
+    <h1>{{ topic.text }}</h1>
+    <a class="button" href="{% url 'learning_logs:new_entry' topic.id %}">
+        Add a new entry
+    </a>
+</div>
+
+<h2 class="section-heading">Entries</h2>
+
+{% for entry in entries %}
+    <article class="entry-card">
+        <div class="entry-header">
+            <span class="entry-date">{{ entry.date_added|date:'M d, Y, g:i a' }}</span>
+            <a href="{% url 'learning_logs:edit_entry' entry.id %}">
+                Edit entry
+            </a>
+        </div>
+        <div class="entry-text">{{ entry.text|linebreaks }}</div>
+    </article>
+{% empty %}
+    <div class="empty-state">
+        <p>No entries yet for this topic.</p>
+        <p>Add an entry to record what you've learned.</p>
+    </div>
+{% endfor %}
+{% endblock %}

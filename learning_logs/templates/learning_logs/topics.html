@@ -1,0 +1,29 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block title %}Your Topics | Learning Log{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Your Topics</h1>
+    <a class="button" href="{% url 'learning_logs:new_topic' %}">
+        Add a new topic
+    </a>
+</div>
+
+{% if topics %}
+    <div class="topic-list">
+        {% for topic in topics %}
+            <a class="topic-card"
+               href="{% url 'learning_logs:topic' topic.id %}">
+                <span class="topic-name">{{ topic.text }}</span>
+                <span class="topic-arrow">View entries &rarr;</span>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>You haven't added any topics yet.</p>
+        <p>Create your first topic to get started.</p>
+    </div>
+{% endif %}
+{% endblock %}

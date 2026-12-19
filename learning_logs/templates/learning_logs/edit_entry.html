@@ -1,0 +1,23 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block title %}Edit Entry | Learning Log{% endblock %}
+
+{% block content %}
+<p class="breadcrumb">
+    <a href="{% url 'learning_logs:topics' %}">Your topics</a> /
+    <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic.text }}</a> /
+    Edit entry
+</p>
+
+<h1>Edit Entry</h1>
+<p class="muted">Topic: {{ topic.text }}</p>
+
+<form class="content-form" action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+        <button class="button" type="submit">Save changes</button>
+        <a class="cancel-link" href="{% url 'learning_logs:topic' topic.id %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
